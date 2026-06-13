@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %} Login user {% endblock %}
+{% block content %}
+
+{% if post %}
+<div class="row mt-5">
+    <div class="col-4">
+        <img src="{{post.image.url}}" class="w-100 rounded">
+    </div>
+    <div class="col-4">
+        <span><b>Author: </b>{{post.author.username}}    </span><br>
+        <span>Created: {{post.created_at}}</span>
+        <p class="h2">{{post.title}}</p>
+        <p class="h5">{{post.content}}</p>
+    </div>
+</div>
+
+{% if post.type == 'verified' %}
+
+<div class="row mb-5 mt-5">
+    <div class="col-6">
+        <form method="post" action="{% url 'posts:comments' post.id %}">
+            {% csrf_token %}
+            {{comment | crispy}}
+            <button class="btn btn-success">Add</button>
+        </form>
+    </div>
+</div>
+
+
+<h1 class="mt-4">Comments</h1>
+<hr>
+{% for comment in post.postcomment_set.all %}
+<div class="row">
+
+    <div class="col-7">
+        <b>{{comment.user.username}}</b>  <span class="fw-lighter" style="font-size:14px;">  {{comment.created_at}}</span>
+
+        <p class="font-monospace">{{comment.comment}}</p>
+    </div>
+</div>
+{% endfor %}
+
+{% endif %}
+
+{% else %}
+<h2>Xatolik</h2>
+{% endif %}
+{% endblock %}
